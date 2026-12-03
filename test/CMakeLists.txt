@@ -1,31 +1,19 @@
-cmake_minimum_required(VERSION 3.9)
-project(memoryManagerUT)
-
-# GoogleTest requires at least C++14
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
 include(FetchContent)
+
 FetchContent_Declare(
   googletest
   URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
 FetchContent_MakeAvailable(googletest)
 
-enable_testing()
+add_executable(unit_tests
+  test_custom_allocator.cpp
+)
 
-add_executable(
-  testCustomAllocator
-  testCustomAllocator.cpp
-)
-target_include_directories(testCustomAllocator PRIVATE "../include")
-target_link_libraries(
-    testCustomAllocator
-    GTest::gtest_main
-    memoryManager
-)
+target_compile_features(unit_tests PRIVATE cxx_std_20)
+target_link_libraries(unit_tests PRIVATE CustomAllocatorInterfaceLib GTest::gtest_main)
 
 include(GoogleTest)
-gtest_discover_tests(testCustomAllocator)
-add_test(NAME testCustomAllocator COMMAND testCustomAllocator )
+gtest_discover_tests(unit_tests)
