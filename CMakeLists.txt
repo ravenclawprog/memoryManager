@@ -4,5 +4,7 @@ project(MemoryManager)
 
 include(CTest)
 
-add_subdirectory("include")
-add_subdirectory(test)
+add_subdirectory("custom_allocator")
+add_subdirectory("memory_source")
+add_subdirectory("pool_allocator")
+add_subdirectory("test")
