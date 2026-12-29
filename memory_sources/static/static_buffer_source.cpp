@@ -18,7 +18,7 @@ void *StaticBufferSource::allocateBuffer(size_t bytes, size_t alignment)
 
     assert(offset + bytes <= bufSize && "Static buffer is too small!");
     inUse = true;
-    return nullptr;
+    return buffer;
 }
 
 void StaticBufferSource::deallocateBuffer(void *ptr, size_t bytes, size_t alignment) noexcept
